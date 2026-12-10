@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 export const origin = 'https://linkorasolution.com';
 export const privatePages = ['attendance.html', 'attendance-admin.html', 'tennis-portal.html', 'blog-admin.html', 'careers-admin.html'];
+export const trustpilotVerificationFiles = ['59611624-a7bc-46d3-974d-4e44508af420.html'];
+export function isHtmlPageExclusion(file, urls = []) {
+  return file.endsWith('.html') && !trustpilotVerificationFiles.includes(file) && !urls.includes(origin + '/' + file) && file !== 'index.html';
+}
 export function decode(value = '') {
   return value.replace(/&#(x[\da-f]+|\d+);/gi, (_, n) => String.fromCodePoint(n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : +n))
     .replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
@@ -88,7 +92,7 @@ export async function audit({ site = '_site', live = false } = {}) {
   const pages = await Promise.all(urls.map(async url => {
     const r = await get(new URL(url).pathname); return { ...inspectHtml(r.html, url, r.status), headers: r.headers, finalUrl: r.finalUrl, xRobots: r.headers['x-robots-tag'] || '' };
   }));
-  const exclusions = await Promise.all(readdirSync('.').filter(f => f.endsWith('.html') && !urls.includes(origin + '/' + f) && f !== 'index.html').map(async file => {
+  const exclusions = await Promise.all(readdirSync('.').filter(f => isHtmlPageExclusion(f, urls)).map(async file => {
     const r = await get('/' + file), p = inspectHtml(r.html, origin + '/' + file, r.status);
     return { file, status: r.status, classification: 'NON-INDEXABLE', robots: p.robots };
   }));
