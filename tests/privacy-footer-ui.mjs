@@ -31,6 +31,13 @@ try {
     for (const path of paths) {
       await page.goto(base + path);
       await page.getByRole('link',{name:'Privacy & cookies',exact:true}).waitFor();
+      assert.equal(await page.getByRole('heading',{name:'Our Reviews',exact:true}).count(),1,path);
+      const trustpilotLink = page.getByRole('link',{name:'Trustpilot Reviews',exact:true});
+      assert.equal(await trustpilotLink.getAttribute('href'),"https://trustpilot.com/review/linkorasolution.com?_gl=1*1q9ckn0*_gcl_au*MTI1MzYwMTIxMy4xNzk2OTIxMjQ5LjM0NzExNTMzNC4xNzk2OTIxMzY1LjE3OTY5MjEzNjQ.*_ga*MTAzMjc0Mjg1NC4xNzk2OTIxMjU2*_ga_11HBWMC274*czE3OTY5MjEyNTgkbzEkZzEkdDE3OTY5MjQ1ODckajEzJGwwJGgw");
+      assert.equal(await trustpilotLink.getAttribute("target"),"_blank");
+      const googleReviewsLink = page.getByRole('link',{name:'Google Reviews',exact:true});
+      assert.equal(await googleReviewsLink.getAttribute('href'),"https://share.google/EuLWDmvoBzxhhNnSy");
+      assert.equal(await googleReviewsLink.getAttribute("target"),"_blank");
       assert.equal(await page.locator('footer [data-analytics-preferences], footer .analytics-settings, footer button').count(),0,path);
       assert.equal(await page.locator('.footer-bottom > *').count(),2,'Copyright and social links only');
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
