@@ -210,7 +210,7 @@ export function blogArticle(post) {
     (author.title ? "<span>" + escape(author.title) + "</span>" : "") +
     '</div></div><div class="blog-article__content">' +
     renderText(post.content) +
-    '</div><nav class="growth-related" aria-label="Project next steps"><a class="btn btn-ghost" href="services.html" target="_blank" rel="noopener noreferrer">Explore SEO and website services</a><a class="btn btn-gold" href="contact.html" target="_blank" rel="noopener noreferrer">Discuss Your Project</a></nav>'
+    '</div><nav class="growth-related" aria-label="Project next steps"><a class="btn btn-ghost" href="seo-tools.html" target="_blank" rel="noopener noreferrer">Try the free SEO snippet preview</a><a class="btn btn-ghost" href="services.html" target="_blank" rel="noopener noreferrer">Explore SEO and website services</a><a class="btn btn-gold" href="contact.html" target="_blank" rel="noopener noreferrer">Discuss Your Project</a></nav>'
   );
 }
 export async function readPublicContent() {
@@ -428,6 +428,7 @@ export async function build() {
     "gmb.html",
     "contact.html",
     "blog.html",
+    "seo-tools.html",
     "careers.html",
     "privacy.html",
   ]

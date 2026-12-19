@@ -22,7 +22,7 @@ test('Every indexable public document and public CMS template has one shared hea
     if (!indexable && !templates.has(file)) continue;
     integration(html, file); count++;
   }
-  assert.equal(count, 13);
+  assert.equal(count, 14);
   assert.match(readFileSync('marketing-config.js', 'utf8'), /ga4MeasurementId: 'G-S30W1WLJL9'/);
 });
 test('Sensitive application documents exclude marketing and Google tags', () => {

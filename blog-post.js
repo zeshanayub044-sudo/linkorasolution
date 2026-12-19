@@ -107,7 +107,7 @@
     });
     article.appendChild(share);
     var next = node('nav', 'growth-related'); next.setAttribute('aria-label', 'Project next steps');
-    [['services.html', 'Explore SEO and website services', 'btn btn-ghost'], ['contact.html', 'Discuss Your Project', 'btn btn-gold']].forEach(function (item) {
+    [['seo-tools.html', 'Try the free SEO snippet preview', 'btn btn-ghost'], ['services.html', 'Explore SEO and website services', 'btn btn-ghost'], ['contact.html', 'Discuss Your Project', 'btn btn-gold']].forEach(function (item) {
       var cta = node('a', item[2], item[1]); cta.href = item[0]; cta.target = '_blank'; cta.rel = 'noopener noreferrer'; next.appendChild(cta);
     });
     article.appendChild(next);

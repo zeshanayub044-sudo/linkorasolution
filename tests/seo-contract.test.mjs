@@ -70,3 +70,17 @@ test('AdSense readiness pass keeps public claims, founder details, service prici
     assert.doesNotMatch(item.faq.flat().join(' '), /PKR 70,000/);
   }
 });
+
+test('free SEO tools page is crawlable, useful and linked from the public site', () => {
+  const tool = readFileSync('seo-tools.html', 'utf8');
+  const home = readFileSync('index.html', 'utf8');
+  const blog = readFileSync('blog.html', 'utf8');
+  const sitemap = readFileSync('sitemap.xml', 'utf8');
+  assert.match(tool, /<h1>Review your search snippet before you publish\.<\/h1>/);
+  assert.match(tool, /does not crawl your URL or predict rankings/);
+  assert.match(tool, /does not send them to LINKORA SOLUTION/);
+  assert.equal((tool.match(/data-seo-check/g) || []).length, 12);
+  assert.match(home, /seo-tools\.html/);
+  assert.match(blog, /seo-tools\.html/);
+  assert.match(sitemap, /https:\/\/linkorasolution\.com\/seo-tools\.html/);
+});
