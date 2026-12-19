@@ -42,3 +42,31 @@ test('actual static public pages retain unique, crawlable initial metadata', () 
   assert.deepEqual(validatePages(pages), []);
   for (const file of privatePages) assert.match(inspectHtml(readFileSync(file, 'utf8'), url + file).robots, /noindex/);
 });
+
+test('AdSense readiness pass keeps public claims, founder details, service pricing and privacy disclosures accurate', () => {
+  const home = readFileSync('index.html', 'utf8');
+  const about = readFileSync('about.html', 'utf8');
+  const servicesPage = readFileSync('services.html', 'utf8');
+  const onPage = readFileSync('on-page-seo.html', 'utf8');
+  const privacy = readFileSync('privacy.html', 'utf8');
+  const serviceData = JSON.parse(readFileSync('content/services.json', 'utf8'));
+  assert.doesNotMatch(home, /100–250[\s\S]{0,100}Existing package scopes/);
+  assert.match(home, /What We Review First/);
+  assert.match(about, /Muhammad Muneeb/);
+  assert.match(about, /more than five years of experience/);
+  assert.match(about, /assets\/leadership\/muhammad-muneeb-founder\.webp/);
+  assert.match(servicesPage, /PKR 60,000 one-time/);
+  assert.doesNotMatch(servicesPage, /PKR 70,000/);
+  assert.match(onPage, /PKR 60,000 one-time/);
+  assert.doesNotMatch(onPage, /PKR 70,000/);
+  assert.match(privacy, /Google AdSense ads are not currently running/);
+  assert.match(privacy, /web beacons or IP addresses/);
+  assert.match(privacy, /Google Ads Settings/);
+  assert.match(privacy, /aboutads\.info/);
+  assert.deepEqual(serviceData.map(item => item.slug), ['backlinks', 'guest-posting', 'on-page-seo', 'gmb']);
+  for (const item of serviceData) {
+    assert.ok(item.practicalTitle && item.practicalIntro && item.practicalChecks?.length >= 5, item.slug + ' needs a useful service-specific checklist');
+    assert.ok(item.nextStepTitle && item.nextStepCopy, item.slug + ' needs a service-specific next step');
+    assert.doesNotMatch(item.faq.flat().join(' '), /PKR 70,000/);
+  }
+});
