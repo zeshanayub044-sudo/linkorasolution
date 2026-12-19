@@ -37,7 +37,7 @@
   "blog.html": {
     "intent": "Find practical SEO guides and digital marketing insights",
     "title": "SEO Guides & Digital Marketing Insights | LINKORA SOLUTION",
-    "description": "Read practical LINKORA SOLUTION guides on backlink quality, on-page SEO, content and local visibility. Find useful checklists and connect them to your website goals."
+    "description": "Browse LINKORA SOLUTION’s published SEO articles and practical guidance for business websites, content and outreach."
   },
   "careers.html": {
     "intent": "Find careers and submit a resume",
@@ -47,6 +47,6 @@
   "privacy.html": {
     "intent": "Understand inquiry data and website measurement",
     "title": "Inquiry Data & Privacy | LINKORA SOLUTION",
-    "description": "Learn how LINKORA SOLUTION handles website inquiries, optional campaign attribution and consent-based analytics, and how to contact us about your information."
+    "description": "Learn how LINKORA SOLUTION handles website inquiries, consent-based analytics and disclosures for third-party advertising cookies."
   }
 }

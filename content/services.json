@@ -40,7 +40,18 @@
         "How much does the service cost?",
         "Request a scoped quote. The existing package overview remains on our Services page; no new backlink price is asserted here."
       ]
-    ]
+    ],
+    "practicalTitle": "How to judge a backlink opportunity",
+    "practicalIntro": "A proposed link should make sense to a reader before it is counted in a report. Review the destination page and the exact referring page together.",
+    "practicalChecks": [
+      "Open the exact referring article, not only the publisher homepage.",
+      "Check whether the article topic and linking page fit the audience you want to reach.",
+      "Read nearby articles for consistent subject focus, editorial standards and useful information.",
+      "Agree the destination URL, natural anchor wording, commercial terms and link attributes before approval.",
+      "Record the live URL, publication date and link attributes so the delivery can be checked later."
+    ],
+    "nextStepTitle": "When to improve the target page first",
+    "nextStepCopy": "If a page does not answer the visitor’s question or makes the next step difficult, improve that page before spending on outreach. A useful destination gives an editor a reason to reference it and gives visitors somewhere relevant to land."
   },
   {
     "slug": "guest-posting",
@@ -83,7 +94,18 @@
         "What does a placement report include?",
         "The published URL, topic, relevant link attributes and delivery notes. Any audience or performance figures should have an identified source."
       ]
-    ]
+    ],
+    "practicalTitle": "What a useful guest article needs",
+    "practicalIntro": "A guest article should be worth reading even if its link is removed. Before an editor is contacted, check the subject, audience and editorial brief.",
+    "practicalChecks": [
+      "The topic connects to a real question the publication’s readers are likely to have.",
+      "The article adds a point of view, example or explanation rather than repeating a generic SEO summary.",
+      "Claims, statistics and quotations have sources that an editor can verify.",
+      "The business has reviewed the subject, factual details and any links before submission.",
+      "Any paid or sponsored arrangement is disclosed and the publisher’s link attributes are respected."
+    ],
+    "nextStepTitle": "Prepare the subject before approaching editors",
+    "nextStepCopy": "Start with a topic your business can explain from genuine experience. Identify the intended reader, the practical question the article will answer and the evidence or examples available to support it. If the only purpose is to insert a commercial anchor, the pitch needs a better editorial reason."
   },
   {
     "slug": "on-page-seo",
@@ -113,7 +135,7 @@
     "faq": [
       [
         "Which packages already exist?",
-        "The Services page lists Starter at PKR 15,000 one-time, Growth at PKR 35,000 one-time, and Authority at PKR 70,000 one-time or PKR 25,000/month. Confirm scope and suitability before ordering."
+        "The Services page lists Starter at PKR 15,000 one-time, Growth at PKR 35,000 one-time, and Authority at PKR 60,000 one-time or PKR 25,000/month. Confirm scope and suitability before ordering."
       ],
       [
         "Does on-page SEO include development?",
@@ -127,7 +149,18 @@
         "How do you measure progress?",
         "Use an agreed baseline and review completed changes alongside relevant search queries, qualified visits and conversion behavior. Measurement depends on approved access to your tools."
       ]
-    ]
+    ],
+    "practicalTitle": "What a page-by-page review should record",
+    "practicalIntro": "An on-page audit is more useful when each recommendation is tied to a specific URL and a visitor need. For every page in scope, record:",
+    "practicalChecks": [
+      "The search intent and the question the page is meant to answer.",
+      "Whether the page contains complete, accurate information about the actual service or product.",
+      "Title, meta description, main heading, section structure and relevant internal links.",
+      "Image descriptions, mobile usability, canonical URL, indexability and applicable structured data.",
+      "The proposed change, its owner, approval status and the check used to verify the live page."
+    ],
+    "nextStepTitle": "What to bring to an on-page review",
+    "nextStepCopy": "Share the important URLs, the audience you want to reach and the action a visitor should take. If you have Search Console data, note the queries and pages that matter most. Access should be granted through approved account permissions; never send passwords in an inquiry."
   },
   {
     "slug": "gmb",
@@ -171,6 +204,17 @@
         "Is Google Business Profile different from GMB?",
         "Google Business Profile is the current product name. GMB is the older Google My Business abbreviation that many businesses still use."
       ]
-    ]
+    ],
+    "practicalTitle": "Local profile checks before making changes",
+    "practicalIntro": "A profile should describe a real, eligible business accurately. Confirm these details before an optimization project begins:",
+    "practicalChecks": [
+      "The business name, address or service area, phone number and hours match real operations.",
+      "The primary category and listed services describe what the business actually does.",
+      "Photos show the real business and are approved for publication.",
+      "Review requests go to genuine customers without incentives, review gating or pressure for a particular rating.",
+      "The business owner retains profile ownership and grants only the access needed for the agreed work."
+    ],
+    "nextStepTitle": "Confirm eligibility before optimization",
+    "nextStepCopy": "If the business operates from a residential address, serves customers at their locations or has no customer-facing premises, confirm the current Google Business Profile eligibility rules before making changes. Do not create an address, storefront or service area that does not reflect the business’s real operations."
   }
 ]
