@@ -1,0 +1,31 @@
+name: One-time cleanup of merged branches
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/cleanup-merged-branches-once.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  delete-merged-branches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete branches whose pull requests are already merged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for branch in \
+            "codex/add-review-links-footer" \
+            "codex/adsense-readiness-content-pass" \
+            "codex/adsense-useful-seo-tool"
+          do
+            echo "Deleting merged branch: ${branch}"
+            gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${branch}"
+          done
