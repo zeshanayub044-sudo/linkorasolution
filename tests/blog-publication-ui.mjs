@@ -19,15 +19,25 @@ await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:process.env.EDGE_EXECUTABLE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
 function installFixture() {
-  const post={id:'fixture-post',title:'Fixture article',slug:'future-article',category:'SEO',excerpt:'A useful fixture excerpt.',content:'## Useful section\n\nFixture content.',status:'draft',canonical_url:'https://linkorasolution.com/missing-original/',blog_authors:{display_name:'Fixture author'}};
-  window.publicationFixture={posts:[post],saves:[],uploads:0};
+  const post={id:'fixture-post',author_id:'fixture-admin',title:'Fixture article',slug:'future-article',category:'SEO',excerpt:'A useful fixture excerpt.',content:'## Useful section\n\nFixture content.',status:'draft',canonical_url:'https://linkorasolution.com/missing-original/',blog_authors:{display_name:'Fixture author'}};
+  window.publicationFixture={posts:[post],authors:[{id:'fixture-author',name:'Avery Writer',email:'avery@example.invalid',role:'blog_editor',isActive:true,lastSignInAt:null}],invites:[],saves:[],uploads:0,role:new URLSearchParams(window.location.search).get('fixtureRole')||'blog_admin'};
   window.supabase={createClient:()=>({
-    auth:{getUser:async()=>({data:{user:{id:'fixture-admin',email:'fixture@example.invalid'}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
-    rpc:async()=>({data:'blog_admin'}),
+    auth:{getUser:async()=>({data:{user:{id:'fixture-admin',email:'fixture@example.invalid'}}}),updateUser:async(value)=>{window.publicationFixture.password=value.password;return{data:{user:{id:'fixture-admin'}},error:null}},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
+    rpc:async()=>({data:window.publicationFixture.role}),
     from:()=>({
-      select:()=>({order:()=>({range:async()=>({data:[post]})})}),
+      select:()=>({order:()=>({range:async()=>({data:window.publicationFixture.posts})})}),
       update:payload=>({eq:()=>({select:()=>({single:async()=>{window.publicationFixture.saves.push(payload);Object.assign(post,payload);return {data:{id:post.id}};}})})})
     }),
+    functions:{invoke:async(name,{body})=>{
+      window.publicationFixture.authorCalls=(window.publicationFixture.authorCalls||[]).concat([{name,body}]);
+      if(body.action==='list')return{data:{authors:window.publicationFixture.authors},error:null};
+      if(body.action==='invite'){
+        window.publicationFixture.invites.push({name:body.name,email:body.email});
+        window.publicationFixture.authors.push({id:'invited-author',name:body.name,email:body.email,role:'blog_editor',isActive:true,lastSignInAt:null});
+      }
+      if(body.action==='set_active')window.publicationFixture.authors.find(author=>author.id===body.authorId).isActive=body.isActive;
+      return{data:{ok:true},error:null};
+    }},
     storage:{from:()=>({upload:async()=>{window.publicationFixture.uploads++;return {data:{}};},getPublicUrl:()=>({data:{publicUrl:'fixture-image'}})})}
   })};
 }
@@ -55,7 +65,22 @@ try {
     assert.deepEqual(await page.evaluate(()=>({saves:publicationFixture.saves.length,uploads:publicationFixture.uploads})),{saves:0,uploads:0});
     assert.equal(await page.locator('#blog-save').isEnabled(),true);
   }
-  await load();
+  await page.goto(base+'/blog-admin.html');
+  await notice.filter({hasText:'Blog Editor ready.'}).waitFor();
+  assert.equal(await page.locator('#blog-author-admin').isVisible(),true);
+  await page.locator('#blog-author-invite-form [name=name]').fill('Jordan Author');
+  await page.locator('#blog-author-invite-form [name=email]').fill('jordan@example.invalid');
+  await page.getByRole('button',{name:'Send invitation'}).click();
+  await page.locator('#blog-author-admin-notice').filter({hasText:'Invitation sent.'}).waitFor();
+  assert.deepEqual(await page.evaluate(()=>publicationFixture.invites),[{name:'Jordan Author',email:'jordan@example.invalid'}]);
+  const invitedRow=page.locator('#blog-author-rows tr').filter({hasText:'jordan@example.invalid'});
+  await invitedRow.getByRole('button',{name:'Deactivate'}).click();
+  await page.locator('#blog-author-admin-notice').filter({hasText:'Author access updated.'}).waitFor();
+  assert.equal(await page.evaluate(()=>publicationFixture.authors.find(author=>author.id==='invited-author').isActive),false);
+  await invitedRow.getByRole('button',{name:'Activate'}).click();
+  await page.locator('#blog-author-admin-notice').filter({hasText:'Author access updated.'}).waitFor();
+  assert.equal(await page.evaluate(()=>publicationFixture.authors.find(author=>author.id==='invited-author').isActive),true);
+  checks.push('CEO author panel invites Blog editors and can deactivate an invited account.');
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Publish',exact:true}).click();
   await notice.filter({hasText:'HTTP 404'}).waitFor();await noWrite();
@@ -97,6 +122,26 @@ try {
   assert.equal(await page.evaluate(()=>publicationFixture.saves[0].status),'draft');
   assert.equal(probes.length,beforeDraft);
   checks.push('Draft saving remains available while an original URL is unfinished.');
+  await page.evaluate(()=>{
+    publicationFixture.role='blog_editor';
+    publicationFixture.posts.push({id:'other-post',author_id:'other-author',title:'Another author article',slug:'other-article',category:'SEO',excerpt:'Other author excerpt',content:'Other author content',status:'published',blog_authors:{display_name:'Other author'}});
+  });
+  await page.goto(base+'/blog-admin.html?fixtureRole=blog_editor');
+  await notice.filter({hasText:'Blog Editor ready.'}).waitFor();
+  assert.equal(await page.locator('#blog-author-admin').isVisible(),false);
+  assert.equal(await page.getByRole('button',{name:'Edit',exact:true}).count(),1);
+  assert.equal(await page.getByRole('button',{name:'Delete',exact:true}).count(),1);
+  checks.push('Blog editor sees no Manage Authors controls and can edit or delete only the editor-owned article.');
+  await page.goto(base+'/blog-admin.html?invite=1&fixtureRole=blog_editor');
+  await notice.filter({hasText:'Blog Editor ready.'}).waitFor();
+  assert.equal(await page.locator('#blog-invite-accept').isVisible(),true);
+  await page.locator('#blog-invite-password-form [name=password]').fill('fixture-strong-password');
+  await page.locator('#blog-invite-password-form [name=confirmPassword]').fill('fixture-strong-password');
+  await page.getByRole('button',{name:'Set password',exact:true}).click();
+  await notice.filter({hasText:'Password set.'}).waitFor();
+  assert.equal(await page.locator('#blog-invite-accept').isVisible(),false);
+  assert.equal(await page.evaluate(()=>publicationFixture.password),'fixture-strong-password');
+  checks.push('Invited Blog editor can set a password after the secure invitation redirect.');
   await context.close();
   writeFileSync(resolve(out,'blog-publication-ui.json'),JSON.stringify({observedAt:new Date().toISOString(),checks,productionWrites:0},null,2));
   console.log('Blog publication checks passed: '+checks.length+' validation/workflow groups.');

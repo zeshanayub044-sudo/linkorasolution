@@ -2,7 +2,7 @@
 do $test$
 declare boss uuid; employee uuid; post_id uuid; n integer; denied boolean;
 begin
- select p.id into boss from public.employee_profiles p join public.blog_authors a on a.id=p.id where p.role='Co-CEO' and p.is_active limit 1;
+ select p.id into boss from public.employee_profiles p join public.blog_authors a on a.id=p.id join public.blog_editors e on e.user_id=p.id and e.role='blog_admin' and e.is_active where p.role='Co-CEO' and p.is_active limit 1;
  select p.id into employee from public.employee_profiles p where p.role='Employee' and p.is_active limit 1;
  if boss is null or employee is null then raise exception 'Existing authorized/unauthorized profiles required';end if;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',boss,'role','authenticated')::text,true);

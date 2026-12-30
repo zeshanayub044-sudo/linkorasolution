@@ -13,6 +13,9 @@
   var rows = document.getElementById('blog-admin-rows');
   var saveButton = document.getElementById('blog-save');
   var imageFile = document.getElementById('blog-image-file');
+  var authorPanel = document.getElementById('blog-author-admin');
+  var authorRows = document.getElementById('blog-author-rows');
+  var authorNotice = document.getElementById('blog-author-admin-notice');
 
   function show(message, kind) {
     notice.textContent = message;
@@ -26,7 +29,7 @@
   }
   function errorMessage(error) {
     if (error && error.code === '23505') return 'This slug already exists. Choose another one.';
-    if (error && error.code === '42501') return 'Access denied. Co-CEO authorization required.';
+    if (error && error.code === '42501') return 'Access denied. Your Blog role does not allow this action.';
     return (error && error.message) || 'Something went wrong. Please try again.';
   }
   function resetEditor() {
@@ -51,8 +54,8 @@
     formPanel.hidden = false;
     formPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function canEdit() { return role === 'blog_admin'; }
-  function canDelete() { return role === 'blog_admin'; }
+  function canEdit(post) { return role === 'blog_admin' || (role === 'blog_editor' && post.author_id === user.id); }
+  function canDelete(post) { return canEdit(post); }
   function action(label, handler, dangerous) {
     var button = document.createElement('button');
     button.type = 'button'; button.textContent = label;
@@ -110,6 +113,47 @@
     document.getElementById('stat-views').textContent = posts.reduce(function (sum, post) { return sum + Number(post.view_count || 0); }, 0).toLocaleString();
     renderList();
   }
+  function authorMessage(message, kind) {
+    authorNotice.textContent = message;
+    authorNotice.dataset.kind = kind || '';
+  }
+  async function authorRequest(body) {
+    var result = await client.functions.invoke('blog-author-management', { body: body });
+    if (result.error) throw result.error;
+    if (result.data && result.data.error) throw new Error(result.data.error);
+    return result.data;
+  }
+  async function loadAuthors() {
+    var result = await authorRequest({ action: 'list' });
+    authorRows.replaceChildren();
+    (result.authors || []).forEach(function (author) {
+      var row = document.createElement('tr');
+      row.appendChild(cell(author.name));
+      row.appendChild(cell(author.email));
+      row.appendChild(cell(author.role === 'blog_admin' ? 'Primary CEO' : author.role === 'blog_editor' ? 'Blog editor' : 'No editor access'));
+      row.appendChild(cell(author.isActive ? 'Active' : 'Inactive'));
+      row.appendChild(cell(author.lastSignInAt ? blog.formatDate(author.lastSignInAt) : 'Never'));
+      var actions = cell('');
+      if (author.role === 'blog_editor') {
+        actions.appendChild(action(author.isActive ? 'Deactivate' : 'Activate', async function () {
+          try {
+            await authorRequest({ action: 'set_active', authorId: author.id, isActive: !author.isActive });
+            await loadAuthors();
+            authorMessage('Author access updated.', 'success');
+          } catch (error) { authorMessage(errorMessage(error), 'error'); }
+        }, author.isActive));
+      } else if (author.role === 'blog_admin') {
+        actions.textContent = 'Owner account';
+      }
+      row.appendChild(actions);
+      authorRows.appendChild(row);
+    });
+    if (!authorRows.children.length) {
+      var empty = document.createElement('tr');
+      var message = cell('No invited authors yet.'); message.colSpan = 6;
+      empty.appendChild(message); authorRows.appendChild(empty);
+    }
+  }
   async function refreshAccess() {
     var identity = await client.auth.getUser();
     user = identity.data && identity.data.user;
@@ -118,24 +162,28 @@
     document.getElementById('blog-signout').hidden = !user;
     if (!user) {
       login.hidden = false;
-      show('Sign in with an active Co-CEO account.');
+      show('Sign in with an active Blog author account.');
       return;
     }
     var roleResult = await client.rpc('blog_current_role');
     if (roleResult.error) throw roleResult.error;
     role = roleResult.data;
-    if (role !== 'blog_admin') {
+    if (role !== 'blog_admin' && role !== 'blog_editor') {
       posts = [];
       rows.replaceChildren();
       formPanel.hidden = true;
       login.hidden = true;
-      show('Access denied. Co-CEO authorization required.', 'error');
+      show('Access denied. An active Blog author account is required.', 'error');
       return;
     }
     login.hidden = true;
     dashboard.hidden = false;
-    document.getElementById('blog-role-label').textContent = user.email + ' · Blog Admin';
+    document.getElementById('blog-role-label').textContent = user.email + (role === 'blog_admin' ? ' · Blog Admin' : ' · Blog Editor');
+    authorPanel.hidden = role !== 'blog_admin';
+    var invitePending = new URLSearchParams(window.location.search).get('invite') === '1';
+    document.getElementById('blog-invite-accept').hidden = !invitePending;
     await loadPosts();
+    if (role === 'blog_admin') await loadAuthors();
     show('Blog Editor ready.', 'success');
   }
   async function uploadImage(file) {
@@ -231,7 +279,7 @@
   document.getElementById('blog-draft-import').addEventListener('change', async function (event) {
     var input = event.target, file = input.files[0]; if (!file) return;
     try {
-      if (role !== 'blog_admin' || !user) throw new Error('Active Co-CEO access required.');
+      if ((role !== 'blog_admin' && role !== 'blog_editor') || !user) throw new Error('Active Blog author access required.');
       if (file.size > 250000) throw new Error('Choose a prepared JSON draft under 250 KB.');
       var raw = JSON.parse(await file.text()), draft = {};
       ['title','slug','category','excerpt','content','seo_title','seo_description'].forEach(function (key) { if (typeof raw[key] !== 'string') throw new Error('Invalid prepared draft.'); draft[key] = raw[key]; });
@@ -262,6 +310,40 @@
     document.getElementById('blog-preview-excerpt').textContent = field('excerpt').value;
     blog.renderContent(document.getElementById('blog-preview-content'), field('content').value);
     document.getElementById('blog-preview-dialog').showModal();
+  });
+  document.getElementById('blog-author-invite-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (role !== 'blog_admin') { authorMessage('CEO access is required.', 'error'); return; }
+    var inviteForm = event.currentTarget;
+    var name = inviteForm.elements.namedItem('name').value.trim();
+    var email = inviteForm.elements.namedItem('email').value.trim();
+    var button = document.getElementById('blog-author-invite');
+    button.disabled = true;
+    authorMessage('Sending invitation…');
+    try {
+      await authorRequest({ action: 'invite', name: name, email: email });
+      inviteForm.reset();
+      await loadAuthors();
+      authorMessage('Invitation sent. The author will set a password from the secure email link.', 'success');
+    } catch (error) { authorMessage(errorMessage(error), 'error'); }
+    finally { button.disabled = false; }
+  });
+  document.getElementById('blog-invite-password-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var passwordForm = event.currentTarget;
+    var password = passwordForm.elements.namedItem('password').value;
+    if (password !== passwordForm.elements.namedItem('confirmPassword').value) {
+      show('Passwords do not match.', 'error'); return;
+    }
+    try {
+      var update = await client.auth.updateUser({ password: password });
+      if (update.error) throw update.error;
+      passwordForm.reset();
+      document.getElementById('blog-invite-accept').hidden = true;
+      var url = new URL(window.location.href); url.searchParams.delete('invite');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      show('Password set. Your Blog Editor account is ready.', 'success');
+    } catch (error) { show(errorMessage(error), 'error'); }
   });
   try {
     client = blog.createClient(true);
