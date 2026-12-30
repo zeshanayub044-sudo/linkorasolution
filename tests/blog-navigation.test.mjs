@@ -55,3 +55,10 @@ test('generated static Blog links stay in the current tab and external article l
   assert.match(renderText('[Internal](https://linkorasolution.com/blog.html)'), /href="https:\/\/linkorasolution\.com\/blog\.html"(?![^>]*target="_blank")/i);
 });
 
+test('shared link handling keeps same-origin Blog navigation in the current tab', () => {
+  const script = source('script.js');
+  assert.match(script, /var isBlogPage =/);
+  assert.match(script, /if \(isBlogPage && url\.origin === location\.origin\) \{[\s\S]*?link\.removeAttribute\('target'\)/);
+  assert.match(script, /else if \(\/\^https\?:\$\/\.test\(url\.protocol\)/);
+});
+
