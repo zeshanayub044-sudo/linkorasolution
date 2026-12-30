@@ -33,7 +33,7 @@ export function blogCard(post) {
     : '<span class="blog-card__fallback"><img src="assets/symbol_color.png" alt="" width="90" height="90"></span>';
   const author = post.blog_authors?.display_name || 'LINKORA SOLUTION editorial team';
   const date = new Date(post.published_at).toLocaleDateString('en-US', {year:'numeric',month:'short',day:'numeric'});
-  const link = ' href="' + escape(href) + '" target="_blank" rel="noopener noreferrer"';
+  const link = ' href="' + escape(href) + '"';
   return '<article class="blog-card"><a class="blog-card__image" aria-label="' + escape('Read ' + post.title) + '"' + link + '>' + image + '</a><div class="blog-card__body">' +
     '<span class="blog-card__category">' + escape(post.category || 'Insights') + '</span><h2><a' + link + '>' + escape(post.title) + '</a></h2>' +
     '<p class="blog-card__excerpt">' + escape(post.excerpt) + '</p><p class="blog-card__meta">' + escape(author + ' · ' + date + ' · ' + post.reading_minutes + ' min read · ' + Number(post.view_count || 0).toLocaleString('en-US') + ' views') + '</p>' +
@@ -51,10 +51,11 @@ export function inline(text) {
       if (/^https?:$/.test(url.protocol) && !url.username && !url.password)
         link = url.href;
     } catch {}
+    const external = link && new URL(link).hostname.replace(/^www\./, '') !== new URL(origin).hostname.replace(/^www\./, '');
     out += link
       ? '<a href="' +
         escape(link) +
-        '" target="_blank" rel="noopener noreferrer">' +
+        '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
         escape(match[1]) +
         "</a>"
       : escape(match[0]);
@@ -210,7 +211,7 @@ export function blogArticle(post) {
     (author.title ? "<span>" + escape(author.title) + "</span>" : "") +
     '</div></div><div class="blog-article__content">' +
     renderText(post.content) +
-    '</div><nav class="growth-related" aria-label="Project next steps"><a class="btn btn-ghost" href="seo-tools.html" target="_blank" rel="noopener noreferrer">Try the free SEO snippet preview</a><a class="btn btn-ghost" href="services.html" target="_blank" rel="noopener noreferrer">Explore SEO and website services</a><a class="btn btn-gold" href="contact.html" target="_blank" rel="noopener noreferrer">Discuss Your Project</a></nav>'
+    '</div><nav class="growth-related" aria-label="Project next steps"><a class="btn btn-ghost" href="seo-tools.html">Try the free SEO snippet preview</a><a class="btn btn-ghost" href="services.html">Explore SEO and website services</a><a class="btn btn-gold" href="contact.html">Discuss Your Project</a></nav>'
   );
 }
 export async function readPublicContent() {
