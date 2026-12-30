@@ -16,4 +16,3 @@ try{for(const width of [1366,390]){const context=await browser.newContext({viewp
  await page.goto('https://linkorasolution.com/blog-post.html?slug=unpublished-acceptance-missing');await page.locator('#blog-article-status').filter({hasText:'unavailable'}).waitFor();assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,follow');assert.deepEqual(errors,[]);await context.close();}
  console.log('Three real published articles: public list/rendering/image/metadata/schema/internal links and missing-post noindex passed at desktop/mobile widths.');
 }finally{await browser.close()}
-
