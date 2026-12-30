@@ -129,7 +129,7 @@
       rows.replaceChildren();
       formPanel.hidden = true;
       login.hidden = true;
-      show('Access denied. Co-CEO authorization required.', 'error');
+      show('Access denied. An active Blog Admin or Blog Author account is required.', 'error');
       return;
     }
     login.hidden = true;
@@ -160,11 +160,9 @@
     if (role !== 'blog_admin') { panel.hidden = true; return; }
     teamNotice.textContent = 'Loading author accounts…';
     try {
-      var response = await client.functions.invoke('blog-author-management', { body: { action: 'list' } });
-      if (response.error) throw response.error;
-      if (response.data && response.data.error) throw new Error(response.data.error);
+      var response = await invokeAuthorAction({ action: 'list' });
       teamRows.replaceChildren();
-      (response.data.authors || []).forEach(function (author) {
+      (response.authors || []).forEach(function (author) {
         var row = document.createElement('tr');
         row.appendChild(cell(author.displayName));
         row.appendChild(cell(author.email));
@@ -177,7 +175,7 @@
             setAuthorActive(author, !author.isActive);
           }, author.isActive));
         } else {
-          actions.appendChild(cell('Protected'));
+          actions.textContent = 'Protected';
         }
         row.appendChild(actions);
         teamRows.appendChild(row);
@@ -199,11 +197,7 @@
     var verb = isActive ? 'restore' : 'disable';
     if (!confirm('Are you sure you want to ' + verb + ' blog access for ' + author.email + '?')) return;
     try {
-      var response = await client.functions.invoke('blog-author-management', {
-        body: { action: 'set-active', userId: author.id, isActive: isActive }
-      });
-      if (response.error) throw response.error;
-      if (response.data && response.data.error) throw new Error(response.data.error);
+      await invokeAuthorAction({ action: 'set-active', userId: author.id, isActive: isActive });
       await loadTeam();
       show('Blog access ' + (isActive ? 'restored.' : 'disabled.') + ' The Auth account itself was not deleted.', 'success');
     } catch (error) { show(errorMessage(error), 'error'); }
@@ -330,11 +324,7 @@
     submit.disabled = true;
     show('Sending author invitation…');
     try {
-      var response = await client.functions.invoke('blog-author-management', {
-        body: { action: 'invite', email: email, displayName: displayName }
-      });
-      if (response.error) throw response.error;
-      if (response.data && response.data.error) throw new Error(response.data.error);
+      await invokeAuthorAction({ action: 'invite', email: email, displayName: displayName });
       inviteForm.reset();
       inviteForm.hidden = true;
       await loadTeam();
