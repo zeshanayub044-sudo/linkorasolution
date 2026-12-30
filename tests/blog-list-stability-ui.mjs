@@ -32,6 +32,7 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     const geometry=()=>page.locator('#blog-grid .blog-card').evaluateAll(cards=>cards.map(card=>{const r=card.getBoundingClientRect();return {top:r.top,height:r.height};}));
     const before=await geometry();assert.equal(before.length,posts.length,'Published cards remain visible while the API is pending');
+    assert.equal(await page.locator('#blog-grid .blog-card a[target=_blank]').count(),0,'Internal Blog cards stay in the current tab');
     assert.equal(await page.locator('#blog-grid .blog-card__image').count(),posts.length,'Initial image space is reserved');
     for(const post of posts) assert.equal(await page.getByRole('link',{name:'Read '+post.title,exact:true}).count(),1,'Image link has an accessible name');
     await page.evaluate(()=>window.releaseBlogLoad());
@@ -46,3 +47,4 @@ try {
   writeFileSync(resolve(out,'blog-stability.json'),JSON.stringify({observedAt:new Date().toISOString(),checks},null,2));
   console.log('Blog initial-to-live layout passed: '+checks.length+' viewport/theme combinations.');
 } finally {await browser.close();server.closeAllConnections();await new Promise(done=>server.close(done));}
+
