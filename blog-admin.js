@@ -140,6 +140,19 @@
     await loadPosts();
     show(role === 'blog_admin' ? 'Blog Editor ready. Author accounts can be managed below.' : 'Blog Author workspace ready. You can manage your own articles.', 'success');
   }
+  async function invokeAuthorAction(body) {
+    var response = await client.functions.invoke('blog-author-management', { body: body });
+    if (response.error) {
+      var message = response.error.message;
+      try {
+        var payload = await response.error.context.clone().json();
+        if (payload && payload.error) message = payload.error;
+      } catch (_) { /* Keep the SDK error when no JSON response is available. */ }
+      throw new Error(message || 'Author management request failed.');
+    }
+    if (response.data && response.data.error) throw new Error(response.data.error);
+    return response.data || {};
+  }
   async function loadTeam() {
     var panel = document.getElementById('blog-team-panel');
     var teamRows = document.getElementById('blog-team-rows');
@@ -176,7 +189,7 @@
         empty.appendChild(message);
         teamRows.appendChild(empty);
       }
-      teamNotice.textContent = (response.data.authors || []).length + ' account(s) with Blog access.';
+      teamNotice.textContent = (response.authors || []).length + ' account(s) with Blog access.';
     } catch (error) {
       teamNotice.textContent = errorMessage(error);
       console.error('Blog author list failed', error);
