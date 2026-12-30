@@ -108,7 +108,7 @@
     article.appendChild(share);
     var next = node('nav', 'growth-related'); next.setAttribute('aria-label', 'Project next steps');
     [['seo-tools.html', 'Try the free SEO snippet preview', 'btn btn-ghost'], ['services.html', 'Explore SEO and website services', 'btn btn-ghost'], ['contact.html', 'Discuss Your Project', 'btn btn-gold']].forEach(function (item) {
-      var cta = node('a', item[2], item[1]); cta.href = item[0]; cta.target = '_blank'; cta.rel = 'noopener noreferrer'; next.appendChild(cta);
+      var cta = node('a', item[2], item[1]); cta.href = item[0]; next.appendChild(cta);
     });
     article.appendChild(next);
     article.dataset.analyticsReady = 'true'; article.dataset.analyticsSlug = post.slug;
@@ -122,7 +122,7 @@
       var card = node('article', 'blog-card');
       var body = node('div', 'blog-card__body');
       body.appendChild(node('span', 'blog-card__category', other.category));
-      var h2 = node('h2'); var link = node('a', '', other.title); link.href = blog.postUrl(other.slug); link.target = '_blank'; link.rel = 'noopener noreferrer';
+      var h2 = node('h2'); var link = node('a', '', other.title); link.href = blog.postUrl(other.slug);
       h2.appendChild(link); body.appendChild(h2);
       body.appendChild(node('p', 'blog-card__excerpt', other.excerpt));
       body.appendChild(node('p', 'blog-card__meta', blog.formatDate(other.published_at)));

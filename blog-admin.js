@@ -82,7 +82,7 @@
       }
       if (post.status === 'published') {
         var view = document.createElement('a'); view.href = blog.postUrl(post.slug);
-        view.textContent = 'View'; view.target = '_blank'; view.rel = 'noopener';
+        view.textContent = 'View';
         view.style.color = 'var(--teal)'; view.style.marginRight = '12px';
         actions.appendChild(view);
       }
