@@ -108,6 +108,10 @@ grant execute on function blog_private.current_role() to authenticated;
 -- Remove the legacy permissive policy: it let every active Blog author read all drafts.
 drop policy if exists blog_posts_authenticated_read on public.blog_posts;
 
+drop policy if exists blog_posts_authenticated_public_read on public.blog_posts;
+create policy blog_posts_authenticated_public_read on public.blog_posts
+for select to authenticated using (status = 'published');
+
 drop policy if exists blog_posts_editor_read on public.blog_posts;
 create policy blog_posts_editor_read on public.blog_posts
 for select to authenticated using (
