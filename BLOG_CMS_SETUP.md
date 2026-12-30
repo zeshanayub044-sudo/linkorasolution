@@ -42,6 +42,14 @@ commit;
 
 For a Blog Editor, use the same procedure with a different Auth user and `role = 'blog_editor'`. Only a trusted database owner should change this table. To revoke Blog access, set `is_active = false`; the Auth account and Tennis access remain separate. Confirm the assigned user with a trusted SQL query or by signing into `blog-admin.html` and checking the role label.
 
+## Manage author accounts
+
+After the first Blog Admin has been provisioned, open `blog-admin.html` and use **Manage Authors → Invite author**. Enter the writer's display name and email address. The server sends a Supabase Auth invitation and assigns the `blog_editor` role; the writer must accept the invitation and set a password before signing in. Add `https://linkorasolution.com/blog-admin.html` to the Supabase Auth redirect URL allow list so the invitation returns to the Blog Editor.
+
+Blog Admins can view the author list and disable or restore a Blog Editor's access. Disabling Blog access does not delete the Auth account or affect unrelated site systems. A Blog Editor can create, edit, publish and unpublish their own articles, and can delete their own drafts. Blog Editors cannot invite accounts or change roles.
+
+The `blog-author-management` Edge Function performs all privileged Auth and role-table operations on the server. It verifies the caller's access token and requires an active `blog_admin` row before any operation. The service-role key remains in Supabase's server environment and is never included in browser code.
+
 ## Editorial workflow
 
 1. Open `blog-admin.html`, sign in with the approved Auth account, and choose **New article**.
