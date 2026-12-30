@@ -26,7 +26,7 @@
   }
   function errorMessage(error) {
     if (error && error.code === '23505') return 'This slug already exists. Choose another one.';
-    if (error && error.code === '42501') return 'Access denied. Co-CEO authorization required.';
+    if (error && error.code === '42501') return 'Access denied. An active Blog Admin or Blog Author account is required.';
     return (error && error.message) || 'Something went wrong. Please try again.';
   }
   function resetEditor() {
@@ -118,7 +118,7 @@
     document.getElementById('blog-signout').hidden = !user;
     if (!user) {
       login.hidden = false;
-      show('Sign in with an active Co-CEO account.');
+      show('Sign in with an active Blog Admin or Blog Author account.');
       return;
     }
     var roleResult = await client.rpc('blog_current_role');
