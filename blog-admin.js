@@ -51,8 +51,8 @@
     formPanel.hidden = false;
     formPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function canEdit() { return role === 'blog_admin'; }
-  function canDelete() { return role === 'blog_admin'; }
+  function canEdit(post) { return role === 'blog_admin' || (role === 'blog_editor' && post && post.author_id === user.id); }
+  function canDelete(post) { return role === 'blog_admin' || (role === 'blog_editor' && post && post.author_id === user.id && post.status === 'draft'); }
   function action(label, handler, dangerous) {
     var button = document.createElement('button');
     button.type = 'button'; button.textContent = label;
@@ -124,7 +124,7 @@
     var roleResult = await client.rpc('blog_current_role');
     if (roleResult.error) throw roleResult.error;
     role = roleResult.data;
-    if (role !== 'blog_admin') {
+    if (!['blog_admin', 'blog_editor'].includes(role)) {
       posts = [];
       rows.replaceChildren();
       formPanel.hidden = true;
@@ -134,9 +134,66 @@
     }
     login.hidden = true;
     dashboard.hidden = false;
-    document.getElementById('blog-role-label').textContent = user.email + ' · Blog Admin';
+    document.getElementById('blog-role-label').textContent = user.email + (role === 'blog_admin' ? ' · Blog Admin' : ' · Blog Author');
+    document.getElementById('blog-team-panel').hidden = role !== 'blog_admin';
+    if (role === 'blog_admin') await loadTeam();
     await loadPosts();
-    show('Blog Editor ready.', 'success');
+    show(role === 'blog_admin' ? 'Blog Editor ready. Author accounts can be managed below.' : 'Blog Author workspace ready. You can manage your own articles.', 'success');
+  }
+  async function loadTeam() {
+    var panel = document.getElementById('blog-team-panel');
+    var teamRows = document.getElementById('blog-team-rows');
+    var teamNotice = document.getElementById('blog-team-notice');
+    if (role !== 'blog_admin') { panel.hidden = true; return; }
+    teamNotice.textContent = 'Loading author accounts…';
+    try {
+      var response = await client.functions.invoke('blog-author-management', { body: { action: 'list' } });
+      if (response.error) throw response.error;
+      if (response.data && response.data.error) throw new Error(response.data.error);
+      teamRows.replaceChildren();
+      (response.data.authors || []).forEach(function (author) {
+        var row = document.createElement('tr');
+        row.appendChild(cell(author.displayName));
+        row.appendChild(cell(author.email));
+        row.appendChild(cell(author.role === 'blog_admin' ? 'Blog Admin' : 'Blog Editor'));
+        row.appendChild(cell(author.isActive ? 'Active' : 'Disabled'));
+        row.appendChild(cell(blog.formatDate(author.createdAt)));
+        var actions = cell('');
+        if (author.role === 'blog_editor') {
+          actions.appendChild(action(author.isActive ? 'Disable access' : 'Restore access', function () {
+            setAuthorActive(author, !author.isActive);
+          }, author.isActive));
+        } else {
+          actions.appendChild(cell('Protected'));
+        }
+        row.appendChild(actions);
+        teamRows.appendChild(row);
+      });
+      if (!teamRows.children.length) {
+        var empty = document.createElement('tr');
+        var message = cell('No author accounts found.');
+        message.colSpan = 6;
+        empty.appendChild(message);
+        teamRows.appendChild(empty);
+      }
+      teamNotice.textContent = (response.data.authors || []).length + ' account(s) with Blog access.';
+    } catch (error) {
+      teamNotice.textContent = errorMessage(error);
+      console.error('Blog author list failed', error);
+    }
+  }
+  async function setAuthorActive(author, isActive) {
+    var verb = isActive ? 'restore' : 'disable';
+    if (!confirm('Are you sure you want to ' + verb + ' blog access for ' + author.email + '?')) return;
+    try {
+      var response = await client.functions.invoke('blog-author-management', {
+        body: { action: 'set-active', userId: author.id, isActive: isActive }
+      });
+      if (response.error) throw response.error;
+      if (response.data && response.data.error) throw new Error(response.data.error);
+      await loadTeam();
+      show('Blog access ' + (isActive ? 'restored.' : 'disabled.') + ' The Auth account itself was not deleted.', 'success');
+    } catch (error) { show(errorMessage(error), 'error'); }
   }
   async function uploadImage(file) {
     var accepted = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
@@ -240,6 +297,38 @@
       show('Prepared draft loaded for review. Nothing is saved or published until you submit the editor.', 'success');
     } catch (error) { show(errorMessage(error), 'error'); }
     finally { input.value = ''; }
+  });
+  document.getElementById('blog-invite-toggle').addEventListener('click', function () {
+    var inviteForm = document.getElementById('blog-invite-form');
+    inviteForm.hidden = !inviteForm.hidden;
+  });
+  document.getElementById('blog-invite-cancel').addEventListener('click', function () {
+    var inviteForm = document.getElementById('blog-invite-form');
+    inviteForm.reset();
+    inviteForm.hidden = true;
+  });
+  document.getElementById('blog-invite-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (role !== 'blog_admin') { show('Only a Blog Admin can invite authors.', 'error'); return; }
+    var inviteForm = event.currentTarget;
+    var submit = document.getElementById('blog-invite-submit');
+    var email = inviteForm.elements.namedItem('email').value.trim();
+    var displayName = inviteForm.elements.namedItem('display_name').value.trim();
+    submit.disabled = true;
+    show('Sending author invitation…');
+    try {
+      var response = await client.functions.invoke('blog-author-management', {
+        body: { action: 'invite', email: email, displayName: displayName }
+      });
+      if (response.error) throw response.error;
+      if (response.data && response.data.error) throw new Error(response.data.error);
+      inviteForm.reset();
+      inviteForm.hidden = true;
+      await loadTeam();
+      show('Invitation sent to ' + email + '. The author must accept the email invitation and set a password before signing in.', 'success');
+    } catch (error) {
+      show(errorMessage(error), 'error');
+    } finally { submit.disabled = false; }
   });
   document.getElementById('blog-new').addEventListener('click', function () { openEditor(); });
   document.getElementById('blog-cancel').addEventListener('click', function () { formPanel.hidden = true; resetEditor(); });
