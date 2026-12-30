@@ -47,4 +47,3 @@ try {
   writeFileSync(resolve(out,'blog-stability.json'),JSON.stringify({observedAt:new Date().toISOString(),checks},null,2));
   console.log('Blog initial-to-live layout passed: '+checks.length+' viewport/theme combinations.');
 } finally {await browser.close();server.closeAllConnections();await new Promise(done=>server.close(done));}
-
