@@ -24,6 +24,25 @@
     <button class="btn btn-whatsapp" type="submit">Sign in</button>
   </form><p class="blog-admin__hint" style="margin-top:16px">Only active Co-CEO accounts can use this page.</p></section>
   <div id="blog-dashboard" hidden>
+    <section id="blog-team-panel" class="blog-admin__panel" hidden>
+      <div class="blog-admin__header">
+        <div><h2>Manage Authors</h2><p>Invite writers who can create and publish their own articles.</p></div>
+        <button id="blog-invite-toggle" type="button" class="btn btn-whatsapp">Invite author</button>
+      </div>
+      <form id="blog-invite-form" class="blog-admin__grid" hidden>
+        <label>Author name *<input name="display_name" maxlength="100" autocomplete="name" required></label>
+        <label>Author email *<input name="email" type="email" maxlength="320" autocomplete="email" required></label>
+        <div class="blog-admin__wide blog-admin__actions">
+          <button id="blog-invite-submit" type="submit" class="btn btn-whatsapp">Send invitation</button>
+          <button id="blog-invite-cancel" type="button" class="btn btn-ghost">Cancel</button>
+        </div>
+        <p class="blog-admin__hint blog-admin__wide">The invited author receives an email to confirm their account and set a password. Their permission is limited to writing and publishing blog articles.</p>
+      </form>
+      <div class="blog-admin__table-wrap">
+        <table><thead><tr><th>Author</th><th>Email</th><th>Permission</th><th>Access</th><th>Added</th><th>Action</th></tr></thead><tbody id="blog-team-rows"></tbody></table>
+      </div>
+      <p id="blog-team-notice" class="blog-admin__hint" role="status" aria-live="polite"></p>
+    </section>
     <div class="blog-admin__stats"><div class="blog-admin__stat"><strong id="stat-total">0</strong><span>Total articles</span></div><div class="blog-admin__stat"><strong id="stat-published">0</strong><span>Published</span></div><div class="blog-admin__stat"><strong id="stat-drafts">0</strong><span>Drafts</span></div><div class="blog-admin__stat"><strong id="stat-views">0</strong><span>Total views</span></div></div>
     <section class="blog-admin__panel"><div class="blog-admin__header"><div><h2>Articles</h2><p id="blog-role-label"></p></div><label class="btn btn-ghost">Load prepared draft<input type="file" id="blog-draft-import" accept="application/json,.json" style="max-width:200px"></label><button id="blog-new" type="button" class="btn btn-whatsapp">New article</button></div>
       <div class="blog-admin__grid" style="margin-bottom:18px"><label>Search<input id="blog-admin-search" type="search" placeholder="Title, slug, or category"></label><label>Status<select id="blog-admin-filter"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select></label></div>
