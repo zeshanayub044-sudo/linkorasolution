@@ -41,7 +41,7 @@ begin
   execute 'set local role authenticated';
   if public.blog_current_role() <> 'blog_editor' then raise exception 'Invited author role missing'; end if;
   select count(*) into found_count from public.blog_posts where id = owner_post;
-  if found_count <> 0 then raise exception 'Author can read another user's draft'; end if;
+  if found_count <> 0 then raise exception 'Author can read another user''s draft'; end if;
   insert into public.blog_posts (title, slug, excerpt, content, status)
   values ('Author draft', 'test-editor-' || gen_random_uuid(), 'Author excerpt', 'Author content', 'draft')
   returning id into editor_post;
