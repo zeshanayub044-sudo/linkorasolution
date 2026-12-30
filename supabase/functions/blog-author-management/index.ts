@@ -66,12 +66,18 @@ Deno.serve(async (request) => {
 
     if (action === "list") {
       const { data, error } = await service.from("blog_editors")
-        .select("user_id,role,is_active,created_at,blog_authors(display_name,title)")
+        .select("user_id,role,is_active,created_at")
         .order("created_at", { ascending: true });
       if (error) throw error;
+      const ids = (data || []).map((row) => row.user_id);
+      const { data: profiles, error: profileError } = ids.length
+        ? await service.from("blog_authors").select("id,display_name,title").in("id", ids)
+        : { data: [], error: null };
+      if (profileError) throw profileError;
+      const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile]));
       const authors = await Promise.all((data || []).map(async (row) => {
         const { data: authUser } = await service.auth.admin.getUserById(row.user_id);
-        const profile = Array.isArray(row.blog_authors) ? row.blog_authors[0] : row.blog_authors;
+        const profile = profileMap.get(row.user_id);
         return {
           id: row.user_id,
           email: authUser.user?.email || "",
