@@ -61,4 +61,3 @@ test('shared link handling keeps same-origin Blog navigation in the current tab'
   assert.match(script, /if \(isBlogPage && url\.origin === location\.origin\) \{[\s\S]*?link\.removeAttribute\('target'\)/);
   assert.match(script, /else if \(\/\^https\?:\$\/\.test\(url\.protocol\)/);
 });
-
