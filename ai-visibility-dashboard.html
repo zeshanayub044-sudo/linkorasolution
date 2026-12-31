@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AI Search Observation Log | LINKORA SOLUTION</title>
+  <style>
+    :root{color-scheme:light;--navy:#10213f;--blue:#245edb;--cyan:#13a9d6;--paper:#f3f6fb;--line:#d8e0ec;--muted:#59677c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#18253a;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:var(--navy);color:#fff;padding:32px max(20px,calc((100vw - 1120px)/2))}header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.5rem)}header p{max-width:850px;margin:0;color:#d6e3f8}.wrap{max-width:1120px;margin:28px auto;padding:0 20px}.notice{border-left:5px solid var(--cyan);background:#e8f7fc;padding:14px 16px;border-radius:8px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 4px 16px #15315c0a}.card h2{margin:0 0 4px;font-size:1rem}.metric{font-size:1.8rem;font-weight:750;color:var(--blue)}.sub{color:var(--muted);font-size:.9rem}.bar{height:9px;background:#e5ebf4;border-radius:8px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}.panel{margin-top:20px}.panel h2{margin:0 0 14px}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:1/-1}label{font-weight:650}input,select,textarea{font:inherit;padding:10px 11px;border:1px solid #aebbd0;border-radius:7px;background:#fff;color:#18253a}textarea{min-height:82px;resize:vertical}.check{display:flex;gap:9px;align-items:center;font-weight:500}.check input{width:18px;height:18px}.actions{display:flex;gap:10px;flex-wrap:wrap}.button{border:0;border-radius:7px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.button.secondary{background:#e9eff9;color:var(--navy);border:1px solid var(--line)}.button.danger{background:#8b2833}.status{min-height:1.4em;color:var(--muted)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:#f5f8fc;color:#26354d}td small{display:block;color:var(--muted)}a{color:#184eb7;overflow-wrap:anywhere}.empty{padding:24px;text-align:center;color:var(--muted)}footer{padding:0 0 34px;color:var(--muted);font-size:.9rem}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:1fr}.field.wide{grid-column:auto}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><h1>AI search observation log</h1><p>Record repeatable, manual samples for ChatGPT Search, Google AI Overviews, Google AI Mode and Gemini. These observations are not platform-wide rankings or guaranteed coverage.</p></header>
+<main class="wrap">
+  <div class="notice"><strong>Baseline status: not loaded.</strong> The referenced screenshot and its query set, period, location and counting method were not available in this repository. Add verified observations below; do not enter screenshot totals as comparable rates until its methodology is known. Records stay in this browser until exported.</div>
+  <section class="grid" id="summary" aria-label="Observation summary"></section>
+  <section class="panel"><h2>Record one observation</h2>
+    <form id="observation-form" class="form">
+      <div class="field"><label for="platform">Platform</label><select id="platform" required></select></div>
+      <div class="field"><label for="sample-date">Observation date</label><input id="sample-date" type="date" required></div>
+      <div class="field"><label for="region">Search region</label><select id="region" required><option>Pakistan</option><option>United Kingdom</option><option>Australia</option><option>Other (record below)</option></select></div>
+      <div class="field"><label for="query">Test query</label><select id="query" required></select></div>
+      <div class="field wide" id="custom-query-wrap" hidden><label for="custom-query">Custom query</label><input id="custom-query" maxlength="500"></div>
+      <label class="check"><input id="brand-mentioned" type="checkbox"> LINKORA SOLUTION was mentioned</label>
+      <label class="check"><input id="site-cited" type="checkbox"> A LINKORA SOLUTION page was cited</label>
+      <div class="field wide"><label for="citation-url">Exact cited URL, if any</label><input id="citation-url" type="url" placeholder="https://linkorasolution.com/..."></div>
+      <div class="field"><label for="competitors">Competitor brands mentioned</label><input id="competitors" maxlength="500" placeholder="Comma-separated, as shown"></div>
+      <div class="field"><label for="context">Device, locale or session notes</label><input id="context" maxlength="300"></div>
+      <div class="field wide"><label for="notes">Short evidence note</label><textarea id="notes" maxlength="1200" placeholder="Record answer context and what was observed. Avoid private data."></textarea></div>
+      <div class="actions field wide"><button class="button" type="submit">Save observation</button><button class="button secondary" type="button" id="export">Export JSON</button><label class="button secondary" for="import-file">Import JSON</label><input id="import-file" type="file" accept="application/json,.json" hidden><button class="button danger" type="button" id="clear">Clear local data</button></div>
+      <p class="status field wide" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="panel"><h2>Saved observations</h2><div class="table-wrap" id="observations"></div></section>
+  <footer><p>Sampling protocol: keep query wording, region and observation method consistent; repeat on a monthly schedule; save a source URL or capture evidence when available; report counts with sample size and date. A zero in a small sample means “not observed in this sample,” not “absent everywhere.”</p></footer>
+</main>
+<script>
+(() => {
+  const platforms = ['ChatGPT Search', 'Google AI Overview', 'Google AI Mode', 'Google Gemini'];
+  const queries = [
+    'What should a small business check before hiring an SEO agency?',
+    'How does technical SEO affect whether important pages can be found?',
+    'What should a technical SEO audit check before a website migration?',
+    'How do on-page SEO and technical SEO work together?',
+    'How can a local business improve its Google Business Profile accurately?',
+    'How should an ecommerce store handle product filters and variants for SEO?',
+    'What should a business expect from a monthly SEO retainer and report?',
+    'How can a business assess whether backlink outreach is relevant and editorially sound?',
+    'When should a small business prioritize SEO over paid search?',
+    'What should be checked before redesigning a business website for search?',
+    'How can website speed and mobile usability affect an organic landing page?',
+    'Which SEO changes need a developer and which can a content team make?'
+  ];
+  const key = 'linkora.ai-search-observations.v1';
+  const $ = id => document.getElementById(id);
+  const form = $('observation-form');
+  const status = $('status');
+  const safeUrl = value => { try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
+  const isLinkoraUrl = value => { try { const host = new URL(value).hostname.toLowerCase(); return host === 'linkorasolution.com' || host.endsWith('.linkorasolution.com'); } catch { return false; } };
+  const load = () => { try { const value = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
+  let records = load();
+  $('platform').innerHTML = platforms.map(value => `<option>${value}</option>`).join('');
+  $('query').innerHTML = queries.map((value, index) => `<option value="${index}">${value}</option>`).join('') + '<option value="custom">Custom query…</option>';
+  $('sample-date').value = new Date().toISOString().slice(0, 10);
+  $('query').addEventListener('change', () => { $('custom-query-wrap').hidden = $('query').value !== 'custom'; $('custom-query').required = $('query').value === 'custom'; });
+  const save = () => { localStorage.setItem(key, JSON.stringify(records)); render(); };
+  function render() {
+    $('summary').replaceChildren();
+    for (const platform of platforms) {
+      const items = records.filter(item => item.platform === platform);
+      const mentions = items.filter(item => item.brandMentioned).length;
+      const citations = items.filter(item => item.citationUrl && isLinkoraUrl(item.citationUrl)).length;
+      const rate = total => items.length ? Math.round(total / items.length * 100) : 0;
+      const card = document.createElement('article'); card.className = 'card';
+      const h = document.createElement('h2'); h.textContent = platform;
+      const count = document.createElement('div'); count.className = 'metric'; count.textContent = String(items.length);
+      const countLabel = document.createElement('div'); countLabel.className = 'sub'; countLabel.textContent = 'manual observations';
+      const mention = document.createElement('div'); mention.className = 'sub'; mention.textContent = `Brand mention: ${rate(mentions)}% (${mentions}/${items.length})`;
+      const bar = document.createElement('div'); bar.className = 'bar'; const fill = document.createElement('span'); fill.style.width = rate(mentions) + '%'; bar.append(fill);
+      const cited = document.createElement('div'); cited.className = 'sub'; cited.textContent = `LINKORA page cited: ${rate(citations)}% (${citations}/${items.length})`;
+      card.append(h,count,countLabel,mention,bar,cited); $('summary').append(card);
+    }
+    const host = $('observations'); host.replaceChildren();
+    if (!records.length) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'No observations saved. The chart is intentionally empty until real samples are recorded.'; host.append(empty); return; }
+    const table = document.createElement('table'); table.innerHTML = '<thead><tr><th>Date / platform</th><th>Query and region</th><th>Mention / citation</th><th>Competitors and notes</th></tr></thead>';
+    const body = document.createElement('tbody');
+    for (const item of [...records].sort((a,b) => b.date.localeCompare(a.date))) {
+      const row = document.createElement('tr');
+      const platformCell = document.createElement('td'); platformCell.textContent = item.date; const platformName = document.createElement('small'); platformName.textContent = item.platform; platformCell.append(platformName);
+      const queryCell = document.createElement('td'); queryCell.textContent = item.query; const region = document.createElement('small'); region.textContent = item.region; queryCell.append(region);
+      const evidence = document.createElement('td'); evidence.textContent = `${item.brandMentioned ? 'Mentioned' : 'Not observed'} · ${item.citationUrl ? 'Cited' : 'No citation observed'}`; if (item.citationUrl) { const link = document.createElement('a'); link.href = item.citationUrl; link.textContent = 'Cited page'; link.rel = 'noopener noreferrer'; link.target = '_blank'; evidence.append(document.createElement('br'),link); }
+      const notes = document.createElement('td'); notes.textContent = [item.competitors ? `Competitors: ${item.competitors}` : '', item.context, item.notes].filter(Boolean).join(' · ');
+      row.append(platformCell,queryCell,evidence,notes); body.append(row);
+    }
+    table.append(body); host.append(table);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const selected = $('query').value;
+    const query = selected === 'custom' ? $('custom-query').value.trim() : queries[Number(selected)];
+    const citationUrl = $('site-cited').checked ? safeUrl($('citation-url').value.trim()) : '';
+    if (!query || ($('site-cited').checked && !citationUrl)) { status.textContent = 'Enter a query and a valid cited URL when marking a citation.'; return; }
+    records.push({ id: crypto.randomUUID(), date: $('sample-date').value, platform: $('platform').value, region: $('region').value, query, brandMentioned: $('brand-mentioned').checked, citationUrl, competitors: $('competitors').value.trim(), context: $('context').value.trim(), notes: $('notes').value.trim() });
+    try { save(); status.textContent = 'Observation saved in this browser.'; form.reset(); $('sample-date').value = new Date().toISOString().slice(0,10); $('custom-query-wrap').hidden = true; }
+    catch { status.textContent = 'Browser storage is unavailable. Export is also unavailable in this browser.'; }
+  });
+  $('export').addEventListener('click', () => { const blob = new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='linkora-ai-search-observations.json'; a.click(); URL.revokeObjectURL(a.href); });
+  $('import-file').addEventListener('change', async event => { try { const data=JSON.parse(await event.target.files[0].text()); if(data.schemaVersion!==1||!Array.isArray(data.records)||data.records.some(item=>!platforms.includes(item.platform)||!item.query||!item.date||(item.citationUrl&&!safeUrl(item.citationUrl)))) throw new Error(); records=data.records; save(); status.textContent='Imported observations.'; } catch { status.textContent='Import failed: select a valid exported observation file.'; } event.target.value=''; });
+  $('clear').addEventListener('click', () => { if (confirm('Delete all locally saved observations from this browser?')) { records=[]; save(); status.textContent='Local observations cleared.'; } });
+  render();
+})();
+</script>
+</body>
+</html>
