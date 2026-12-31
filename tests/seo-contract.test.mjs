@@ -63,7 +63,7 @@ test('AdSense readiness pass keeps public claims, founder details, service prici
   assert.match(privacy, /web beacons or IP addresses/);
   assert.match(privacy, /Google Ads Settings/);
   assert.match(privacy, /aboutads\.info/);
-  assert.deepEqual(serviceData.map(item => item.slug), ['backlinks', 'guest-posting', 'on-page-seo', 'gmb']);
+  assert.deepEqual(serviceData.map(item => item.slug), ['backlinks', 'guest-posting', 'on-page-seo', 'gmb', 'technical-seo', 'ecommerce-seo', 'web-development']);
   for (const item of serviceData) {
     assert.ok(item.practicalTitle && item.practicalIntro && item.practicalChecks?.length >= 5, item.slug + ' needs a useful service-specific checklist');
     assert.ok(item.nextStepTitle && item.nextStepCopy, item.slug + ' needs a service-specific next step');

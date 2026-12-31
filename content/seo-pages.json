@@ -53,5 +53,20 @@
     "intent": "Use free browser-based SEO snippet and on-page review tools",
     "title": "Free SEO Snippet Preview & Page Checklist | LINKORA SOLUTION",
     "description": "Preview a page title and meta description, estimate desktop snippet width, and work through an on-page SEO checklist in your browser. No URL crawl; draft inputs stay in your browser."
+  },
+  "technical-seo.html": {
+    "intent": "Evaluate technical SEO review and implementation scope",
+    "title": "Technical SEO Services | LINKORA SOLUTION",
+    "description": "Review crawlability, indexability, canonical signals, rendering, structured data and measured performance with an evidence-based technical SEO scope."
+  },
+  "ecommerce-seo.html": {
+    "intent": "Plan organic search work for an ecommerce store",
+    "title": "Ecommerce SEO Services | LINKORA SOLUTION",
+    "description": "Improve ecommerce discovery with a scoped review of category and product intent, filters, variants, internal links and accurate product information."
+  },
+  "web-development.html": {
+    "intent": "Evaluate business website design and development scope",
+    "title": "Business Web Development | LINKORA SOLUTION",
+    "description": "Plan a responsive, maintainable business website with clear service journeys, accessible structure and agreed technical SEO and performance checks."
   }
 }
