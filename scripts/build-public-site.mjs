@@ -260,7 +260,6 @@ export async function build() {
         file === "CNAME" ||
         file === "robots.txt" ||
         file === "sitemap.xml" ||
-        file === "tools/ai-visibility-dashboard.html" ||
         file.startsWith("assets/") ||
         /^content\/(company|proof|proof.schema|services)\.json$/.test(file)
       )
