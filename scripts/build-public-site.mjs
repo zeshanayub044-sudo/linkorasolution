@@ -259,6 +259,7 @@ export async function build() {
         /^[^/]+\.(html|css|js|webmanifest|ico)$/.test(file) ||
         file === "CNAME" ||
         file === "robots.txt" ||
+        file === "sitemap.xml" ||
         file.startsWith("assets/") ||
         /^content\/(company|proof|proof.schema|services)\.json$/.test(file)
       )
