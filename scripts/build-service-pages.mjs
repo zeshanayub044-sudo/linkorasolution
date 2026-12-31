@@ -40,6 +40,6 @@ for(const s of services){
 let contact=read('contact.html').replace(/<form class="contact-form[\s\S]*?<\/form>/,leadForm()).replace(/<script>\s*function sendToWhatsApp[\s\S]*?<\/script>/,'');
 contact=contact.replace('Within 24 hours on WhatsApp and email, Monday–Saturday.','Send your requirements and our team will review them before responding.');
 writeFileSync('contact.html',contact);
-console.log('Built four service pages and the shared Contact form.');
+console.log('Built ' + services.length + ' service pages and the shared Contact form.');
 
 await import('./apply-public-seo.mjs');

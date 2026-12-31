@@ -216,5 +216,167 @@
     ],
     "nextStepTitle": "Confirm eligibility before optimization",
     "nextStepCopy": "If the business operates from a residential address, serves customers at their locations or has no customer-facing premises, confirm the current Google Business Profile eligibility rules before making changes. Do not create an address, storefront or service area that does not reflect the business’s real operations."
+  },
+  {
+    "slug": "technical-seo",
+    "name": "Technical SEO Services",
+    "service": "Technical SEO",
+    "title": "Make important pages easier to crawl, render and understand.",
+    "description": "Technical SEO reviews for crawlability, indexation, site architecture, rendering, structured data and performance, with prioritized evidence-based recommendations from LINKORA SOLUTION.",
+    "intro": "Technical SEO helps search engines access and interpret the pages that matter. We connect crawl and indexing checks with real URLs, observed behavior and the site’s existing platform constraints.",
+    "problem": "Blocked resources, duplicate URL versions, weak internal paths or rendering problems can prevent useful pages from being discovered or interpreted. A long list of generic warnings does not show which issue affects your customers or business goals.",
+    "overview": "We review the site’s crawl paths, indexable pages, status codes, canonical signals, robots directives, sitemap entries, mobile rendering and applicable structured data. Where approved first-party data is available, we compare the findings with Search Console and analytics evidence.",
+    "deliverables": [
+      "A prioritized issue register with affected URLs, evidence, impact and implementation owner.",
+      "Crawl, robots, sitemap, status-code and canonical checks for the agreed page set.",
+      "Rendering and mobile usability review for important templates.",
+      "Structured-data validation against visible page content and relevant guidelines.",
+      "A recheck plan that states what can be verified publicly and what needs first-party access."
+    ],
+    "process": [
+      "Agree — define the domain, page types, access, goals and limits of the review.",
+      "Inspect — crawl public URLs and reproduce reported problems on representative templates.",
+      "Prioritize — separate indexing blockers from quality improvements and platform constraints.",
+      "Validate — check changed URLs and record the result; search engines decide when to recrawl."
+    ],
+    "benefits": "A clear technical baseline helps teams spend time on issues that affect discovery, usability or interpretation. Repairs improve eligibility and reliability; they do not guarantee indexing, rankings or traffic.",
+    "audience": "For established business websites, redesigns, migrations and teams investigating crawl, indexing, duplicate-page or rendering concerns. The scope is adapted to the CMS and hosting setup.",
+    "faq": [
+      [
+        "Does a technical SEO audit guarantee indexing?",
+        "No. An audit can identify technical barriers and confirm whether a page is eligible to be crawled. Search engines decide whether and when to index a page."
+      ],
+      [
+        "Do you need Search Console access?",
+        "Public checks can be completed without it. Search Console access helps verify Google’s reported indexing and query data; grant access through an approved account, never by sharing a password."
+      ],
+      [
+        "Will you implement every recommendation?",
+        "Only changes included in the agreed scope. The report distinguishes our implementation work from recommendations that need your developer, platform provider or approval."
+      ],
+      [
+        "Can you promise a Core Web Vitals score?",
+        "No. Performance depends on the site, devices, network and field data. We report the measured pages and conditions instead of promising a universal score."
+      ]
+    ],
+    "practicalTitle": "What an evidence-based technical review should include",
+    "practicalIntro": "Review a representative set of important URLs, then tie each recommendation to an observed condition:",
+    "practicalChecks": [
+      "Status code, redirect destination, canonical URL and indexability for each sampled page.",
+      "Robots rules and sitemap entries that match the pages the business wants found.",
+      "Mobile rendering of primary content, navigation, forms and interactive elements.",
+      "Structured data that describes visible, accurate page content without unsupported claims.",
+      "Field or lab performance data with the tested URL, device profile and observation date."
+    ],
+    "nextStepTitle": "Bring the URLs and symptoms you want to investigate",
+    "nextStepCopy": "Share representative pages, the issue you observed and any relevant platform constraints. If you have first-party Search Console or analytics data, arrange approved read-only access for the agreed scope."
+  },
+  {
+    "slug": "ecommerce-seo",
+    "name": "Ecommerce SEO Services",
+    "service": "Ecommerce SEO",
+    "title": "Help shoppers and search engines reach the right products.",
+    "description": "Ecommerce SEO planning for category and product pages, crawlable store architecture, product information and measurement, scoped to the store platform by LINKORA SOLUTION.",
+    "intro": "Ecommerce SEO connects a store’s category structure, product information and technical behavior to the questions shoppers ask before buying. The work starts with the catalog and platform, not a one-size-fits-all checklist.",
+    "problem": "Filters, variants, out-of-stock products and near-duplicate descriptions can create confusing paths for shoppers and search engines. Fixing those issues requires an agreed understanding of the catalog, inventory rules and the store platform.",
+    "overview": "We assess category and product page intent, internal discovery paths, indexable URL patterns, product copy, image descriptions and applicable structured data. Recommendations account for real stock and pricing information and avoid marking up details that are not visible to shoppers.",
+    "deliverables": [
+      "A category-to-query map that separates browsing, comparison and product-specific intent.",
+      "A sample review of product and category templates, including visible content and internal links.",
+      "Recommendations for filters, variants, canonical signals and indexable URL rules.",
+      "Product content and image guidance based on the information the store can verify.",
+      "A measurement plan for organic landing pages and agreed commerce outcomes, where data access is approved."
+    ],
+    "process": [
+      "Map — review the catalog, store platform, markets and the product groups in scope.",
+      "Sample — inspect representative categories, products, filters and inventory states.",
+      "Plan — prioritize technical changes and content work by shopper value and implementation effort.",
+      "Validate — test the agreed templates and track changes against an approved baseline."
+    ],
+    "benefits": "A better organized store can make product discovery clearer and reduce avoidable search duplication. Search visibility and sales depend on many factors, so no ranking, revenue or conversion outcome is guaranteed.",
+    "audience": "For ecommerce businesses that can provide an accurate catalog and clarify how products, variants, filters and stock changes are managed. Platform-specific implementation is agreed before work begins.",
+    "faq": [
+      [
+        "Should every product filter be indexed?",
+        "Not automatically. Filter URLs should be assessed against shopper demand, duplication, crawl behavior and the platform’s controls before deciding which URLs should be discoverable."
+      ],
+      [
+        "What happens when a product is out of stock?",
+        "The right treatment depends on whether it will return, has a substitute or is permanently discontinued. Keep availability and alternatives accurate for shoppers; do not use a single rule for every catalog."
+      ],
+      [
+        "Can product schema guarantee rich results?",
+        "No. Structured data must match visible, accurate product information and meet current search guidelines. Search engines decide whether any rich result appears."
+      ],
+      [
+        "Do you need store analytics access?",
+        "Public page and template checks do not require it. Commerce analytics or Search Console data can support prioritization when you grant approved access for the agreed review."
+      ]
+    ],
+    "practicalTitle": "Store checks before changing SEO settings",
+    "practicalIntro": "Use a sample that includes normal, filtered, variant, unavailable and discontinued products:",
+    "practicalChecks": [
+      "Category names and paths reflect how shoppers browse the actual catalog.",
+      "Product titles, descriptions, prices and availability match the visible store information.",
+      "Filters and variants create useful paths without uncontrolled URL duplication.",
+      "Internal links reach key categories and products without relying on site search alone.",
+      "Structured data, image alternatives and canonical signals match each page’s real state."
+    ],
+    "nextStepTitle": "Start with the store platform and catalog",
+    "nextStepCopy": "Share the store URL, platform, priority product groups and markets. Note how filters, variants and stock changes work so the review can focus on the actual store rather than generic ecommerce advice."
+  },
+  {
+    "slug": "web-development",
+    "name": "Business Web Development",
+    "service": "Web Development",
+    "title": "Build a website that explains your offer and works across devices.",
+    "description": "Business website design and development for clear service journeys, responsive layouts, accessible structure, maintainable content and practical performance checks from LINKORA SOLUTION.",
+    "intro": "A business website should help visitors understand the offer, find trustworthy details and take a clear next step. We plan the page structure and implementation around the real content, users and maintenance needs.",
+    "problem": "A visually polished site can still leave visitors unsure what a business does, hide essential information on mobile or make routine updates difficult. Redesigning without agreed goals and content can move those problems into a new template.",
+    "overview": "We scope the information architecture, responsive page templates, content presentation, contact paths and agreed integrations. Technical decisions account for the existing host and CMS; SEO foundations and performance checks are included only as stated in the project scope.",
+    "deliverables": [
+      "A page map and content requirements for the agreed website scope.",
+      "Responsive page templates with clear headings, navigation and contact actions.",
+      "Semantic HTML, descriptive link text and accessible form labels for the implemented pages.",
+      "A maintainable build and handover notes for approved hosting and content workflows.",
+      "A launch checklist covering links, metadata, mobile layouts and agreed performance checks."
+    ],
+    "process": [
+      "Discover — agree the audience, offer, required pages, platform and success measures.",
+      "Structure — plan navigation and page content before final visual treatment.",
+      "Build — implement the agreed templates and review them at desktop and mobile widths.",
+      "Handover — validate the launch scope and document the updates the business can maintain."
+    ],
+    "benefits": "Clear structure and maintainable implementation help people use the site and help the team update it. Actual performance and conversion depend on content, hosting, user needs and other factors outside the code alone.",
+    "audience": "For businesses planning a new service website, focused landing pages or a redesign. Ecommerce builds and complex application requirements need a separate platform and integration scope.",
+    "faq": [
+      [
+        "Does every website build include SEO?",
+        "The agreed build can include technical foundations such as crawlable navigation, metadata, canonical URLs and a sitemap. Research, content production and ongoing SEO are separate unless listed in the scope."
+      ],
+      [
+        "Will the website be editable by our team?",
+        "The handover states which content can be edited and how. Editing depends on the chosen platform and is agreed before development starts."
+      ],
+      [
+        "Can you guarantee a PageSpeed score?",
+        "No. A score varies by page, device, network and test conditions. The project can define representative pages and performance checks without promising a universal score."
+      ],
+      [
+        "What do you need before estimating a build?",
+        "Share the business goal, required pages, existing platform, content readiness, integrations and examples of sites that solve similar user needs."
+      ]
+    ],
+    "practicalTitle": "A useful website launch checklist",
+    "practicalIntro": "Review the visitor journey and the implementation as a connected system:",
+    "practicalChecks": [
+      "The home and service pages explain who the business serves and what each offer includes.",
+      "Navigation, forms and contact details work on narrow mobile screens and with keyboard input.",
+      "Headings, labels, image alternatives and link text describe their purpose clearly.",
+      "Titles, descriptions, canonicals, indexability and structured data match visible page content.",
+      "Representative page performance is checked on the actual host with test conditions recorded."
+    ],
+    "nextStepTitle": "Describe the pages your customers need",
+    "nextStepCopy": "Share the current website, required page types, platform and the actions visitors should be able to take. We will clarify content, integrations and ownership before recommending a build scope."
   }
 ]
